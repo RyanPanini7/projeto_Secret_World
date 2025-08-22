@@ -20,11 +20,11 @@ function App() {
   const [gameStage, setGameStage] = useState(stages[0].name)
   const [words] = useState(wordsList)
 
-  const [pickedWorld, setPickedWorld] = useState("")
+  const [pickedWord, setPickedWord] = useState("")
   const [pickedCategory, setPickedCategory] = useState("")
   const [letters, setLetters] = useState([])
 
-  const pickedWorldAndPickedCategory = () => {
+  const pickedWordAndPickedCategory = () => {
     // pick a random category
     const categories = Object.keys(words)
     const category = categories[Math.floor(Math.random() * Object.keys(categories).length)] // math.floor para poder arredondar para baixo, pois com random e retornado um numero quebrado.
@@ -34,12 +34,23 @@ function App() {
     const word = words[category][Math.floor(Math.random() * words[category].length)] 
 
     console.log(word)
+
+    return {word, category}
   }
 
 // starts secrets worlds games
   const startGame = () => {
-    pickedWorldAndPickedCategory();
-    
+    const {word, category} = pickedWordAndPickedCategory(); // duas variaveis baseadas nos valores que sao retornados
+    // create an array of letters 
+    let wordLetters = word.split("");
+    wordLetters = wordLetters.map((l) => l.toLowerCase()); // e necessario usar letras no map.
+
+    console.log(word, category)
+    console.log(wordLetters)
+    // fill states
+    setPickedWord(word)
+    setPickedCategory(category)
+    setLetters(letters)
     
     setGameStage(stages[1].name) //ultimo a ser usado.
   }
